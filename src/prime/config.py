@@ -29,3 +29,19 @@ def get_engine() -> Engine:
         )
 
     return create_engine(dsn)
+
+
+
+@dataclass(frozen=True)
+class Settings:
+    data_dir: Path
+    # repr=False: токен не печатается, даже если напечатать настройки целиком
+    telegram_token: str = field(repr=False)
+
+
+def load_settings() -> Settings:
+    load_dotenv(ROOT / ".env")
+    return Settings(
+        data_dir=ROOT / os.getenv("PRIME_DATA_DIR", "data"),
+        telegram_token=os.getenv("TELEGRAM_TOKEN", ""),
+    )
