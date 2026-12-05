@@ -31,3 +31,5 @@ packages = ["src/prime"]
 
 [project.scripts]
 prime = "prime.cli:main"
+
+prime-hw4 = "prime.hw4.cli:main"
