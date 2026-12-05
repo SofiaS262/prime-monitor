@@ -7,9 +7,14 @@
 """
 
 import os
+from dataclasses import dataclass, field
+from pathlib import Path
 
 from dotenv import find_dotenv, load_dotenv
 from sqlalchemy import Engine, create_engine
+
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def get_engine() -> Engine:
