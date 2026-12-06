@@ -110,9 +110,11 @@ def build_weekly_rows(
                     )
                 store.upsert(rate)
             except RateUnavailableError as error:
+                rate = None
                 fx_status = f"курс недоступен: {error.reason}; попыток: {error.attempts}"
                 log.warning("Курс %s за %s пропущен: %s", period.currency, day, fx_status)
             except (ValueError, OSError) as error:
+                rate = None
                 fx_status = f"ошибка курса: {type(error).__name__}: {error}"
                 log.warning("Курс %s за %s пропущен: %s", period.currency, day, fx_status)
 

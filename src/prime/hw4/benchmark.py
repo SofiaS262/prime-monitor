@@ -2,7 +2,7 @@
 
 import json
 import logging
-import statistics
+
 import subprocess
 import sys
 from datetime import date
@@ -52,8 +52,11 @@ def _run_worker(database: str, period: VariantPeriod, repeats: int) -> dict[str,
     if completed.returncode != 0:
         log.error("Изолированный процесс %s завершился с кодом %d.", database, completed.returncode)
         if completed.stderr.strip():
-            message = completed.stderr.strip().splitlines()[-1]
-            log.error("Сообщение процесса %s: %s", database, message)
+            log.error(
+                "Диагностика процесса %s:\n%s",
+                database,
+                completed.stderr.strip(),
+            )
         raise RuntimeError(
             f"Не удалось измерить {database}. Проверьте .env и logs/prime.log; "
             "секреты в консоль не выводятся."

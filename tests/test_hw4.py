@@ -5,7 +5,7 @@ from decimal import Decimal
 import pytest
 import requests
 
-from prime.hw4.data import DailyPayment, DataMismatchError, complete_week
+from prime.hw4.data import DailyPayment, DataMismatchError, complete_week, query_postgres, query_clickhouse
 from prime.hw4.fx import FxRate, FxRateStore, RateUnavailableError, fetch_rate, parse_rate_xml
 from prime.hw4.report import build_weekly_rows, period_for_variant
 from prime.hw4.benchmark import assert_same_results
@@ -259,7 +259,7 @@ def test_timeout_is_retried_three_times():
 
 
 def test_postgres_only_settings_do_not_require_clickhouse(monkeypatch, tmp_path):
-    from prime.hw4 import config
+    from prime import config
 
     monkeypatch.setattr(config, "ROOT", tmp_path)
     monkeypatch.setenv("PRIME_DSN", "postgresql+psycopg://user:password@host:5432/prime")

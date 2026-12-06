@@ -27,7 +27,6 @@ def setup_logging(log_file: Path) -> None:
         handlers=[file_handler, screen_handler],
         force=True,
     )
-   
     logging.getLogger("urllib3").setLevel(logging.WARNING)
     logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)
 
@@ -39,7 +38,7 @@ def _resolve_variant(settings: Settings, variant: int | None) -> int:
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="prime-hw4",
-        description="Недельная выручка ПРАЙМ, курсы ЦБ и сравнение PostgreSQL/ClickHouse",
+        description="Недельная выручка ПРАЙМ, курсы ЦБ и сравнение PostgreSQL и ClickHouse",
     )
     commands = parser.add_subparsers(dest="command", required=True)
 
@@ -105,8 +104,6 @@ def _run_report(settings: Settings, variant: int) -> None:
 
 
 def _run_compare(settings: Settings, variant: int, repeats: int) -> None:
-    if repeats < 3:
-        raise ValueError("--repeats должен быть не меньше 3.")
     period = period_for_variant(variant)
     postgres, clickhouse = compare_databases(period, repeats)
     print(format_comparison(period, postgres, clickhouse))

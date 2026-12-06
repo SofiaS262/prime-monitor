@@ -85,6 +85,9 @@ def main() -> None:
     parser.add_argument("--variant", type=int, required=True)
     parser.add_argument("--repeats", type=int, required=True)
     args = parser.parse_args()
+    
+    if args.repeats < 3:
+        parser.error("--repeats должен быть не меньше 3.")
 
     settings = None
     try:
